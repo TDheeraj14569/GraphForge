@@ -1,0 +1,24 @@
+-- Social Network Example
+CREATE (alice:Person {name: "Alice", age: 25, city: "Kharagpur"})
+CREATE (bob:Person {name: "Bob", age: 28, city: "Mumbai"})
+CREATE (charlie:Person {name: "Charlie", age: 22, city: "Delhi"})
+CREATE (diana:Person {name: "Diana", age: 27, city: "Kharagpur"})
+CREATE (eve:Person {name: "Eve", age: 24, city: "Bangalore"})
+MATCH (a:Person {name: "Alice"}), (b:Person {name: "Bob"}) CREATE (a)-[:FOLLOWS {since: 2021}]->(b)
+MATCH (a:Person {name: "Alice"}), (c:Person {name: "Charlie"}) CREATE (a)-[:FOLLOWS]->(c)
+MATCH (b:Person {name: "Bob"}), (c:Person {name: "Charlie"}) CREATE (b)-[:FOLLOWS]->(c)
+MATCH (c:Person {name: "Charlie"}), (d:Person {name: "Diana"}) CREATE (c)-[:FOLLOWS]->(d)
+MATCH (d:Person {name: "Diana"}), (a:Person {name: "Alice"}) CREATE (d)-[:FOLLOWS]->(a)
+MATCH (e:Person {name: "Eve"}), (a:Person {name: "Alice"}) CREATE (e)-[:FOLLOWS]->(a)
+SHOW STATS
+MATCH (n:Person) RETURN n.name, n.age, n.city
+MATCH (n:Person) WHERE n.age > 24 RETURN n.name, n.age
+MATCH (a:Person)-[:FOLLOWS]->(b:Person) RETURN a.name, b.name
+MATCH (a:Person)-[:FOLLOWS]->(b:Person) WHERE a.name = "Alice" RETURN b.name
+BFS FROM (n:Person {name: "Alice"}) MAX_DEPTH 3
+PAGERANK ITERATIONS 20 DAMPING 0.85
+SAVE "data/social.graphforge"
+CLEAR
+LOAD "data/social.graphforge"
+SHOW STATS
+

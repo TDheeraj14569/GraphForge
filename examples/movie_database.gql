@@ -1,0 +1,14 @@
+-- Movie Database Example
+CREATE (alice:Person {name: "Alice"})
+CREATE (bob:Person {name: "Bob"})
+CREATE (inception:Movie {title: "Inception", year: 2010, rating: 8.8})
+CREATE (matrix:Movie {title: "The Matrix", year: 1999, rating: 8.7})
+CREATE (interstellar:Movie {title: "Interstellar", year: 2014, rating: 8.6})
+MATCH (a:Person {name: "Alice"}), (m:Movie {title: "Inception"}) CREATE (a)-[:RATED {score: 9}]->(m)
+MATCH (a:Person {name: "Alice"}), (m:Movie {title: "The Matrix"}) CREATE (a)-[:RATED {score: 8}]->(m)
+MATCH (b:Person {name: "Bob"}), (m:Movie {title: "Inception"}) CREATE (b)-[:RATED {score: 10}]->(m)
+MATCH (b:Person {name: "Bob"}), (m:Movie {title: "Interstellar"}) CREATE (b)-[:RATED {score: 7}]->(m)
+MATCH (p:Person)-[:RATED]->(m:Movie) RETURN p.name, m.title
+MATCH (p:Person)-[:RATED]->(m:Movie) WHERE m.rating > 8.7 RETURN p.name, m.title, m.rating
+PAGERANK ITERATIONS 15 DAMPING 0.85
+

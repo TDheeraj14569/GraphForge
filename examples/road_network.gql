@@ -1,0 +1,19 @@
+-- Road Network Example (Dijkstra with a named weight property)
+CREATE (kgp:City {name: "Kharagpur"})
+CREATE (kol:City {name: "Kolkata"})
+CREATE (del:City {name: "Delhi"})
+CREATE (mum:City {name: "Mumbai"})
+CREATE (blr:City {name: "Bangalore"})
+CREATE (hyd:City {name: "Hyderabad"})
+MATCH (a:City {name: "Kharagpur"}), (b:City {name: "Kolkata"}) CREATE (a)-[:ROAD {distance: 130}]->(b)
+MATCH (a:City {name: "Kolkata"}), (b:City {name: "Delhi"}) CREATE (a)-[:ROAD {distance: 1500}]->(b)
+MATCH (a:City {name: "Delhi"}), (b:City {name: "Mumbai"}) CREATE (a)-[:ROAD {distance: 1400}]->(b)
+MATCH (a:City {name: "Mumbai"}), (b:City {name: "Bangalore"}) CREATE (a)-[:ROAD {distance: 980}]->(b)
+MATCH (a:City {name: "Bangalore"}), (b:City {name: "Hyderabad"}) CREATE (a)-[:ROAD {distance: 570}]->(b)
+MATCH (a:City {name: "Kharagpur"}), (b:City {name: "Hyderabad"}) CREATE (a)-[:ROAD {distance: 1200}]->(b)
+MATCH (a:City {name: "Hyderabad"}), (b:City {name: "Bangalore"}) CREATE (a)-[:ROAD {distance: 570}]->(b)
+SHOW STATS
+SHORTEST_PATH FROM (a:City {name: "Kharagpur"}) TO (b:City {name: "Bangalore"}) WEIGHT distance
+BFS FROM (n:City {name: "Kharagpur"}) MAX_DEPTH 2
+PAGERANK ITERATIONS 15 DAMPING 0.85
+
